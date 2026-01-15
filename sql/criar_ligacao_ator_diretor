@@ -1,0 +1,41 @@
+-- UNIVERSIDADE LUSÓFONA - BASE DE DADOS 2024/25
+-- TRABALHO FINAL - GRUPO [I]
+
+-- ALUNOS:
+-- - [a22408702] [Afonso Rodrigues]
+-- - [a22404033] [Miguel Lopes]
+-- - [a22408702] [Fabio Fahrat]
+
+
+USE ULHT_DB25;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.sgv_directors WHERE directorId = 8000)
+BEGIN
+    INSERT INTO dbo.sgv_directors (directorId, directorName, isHidden) 
+    VALUES (8000, 'Christopher Nolan', 0);
+END
+
+IF NOT EXISTS (SELECT 1 FROM dbo.sgv_actors WHERE actorId = 9000)
+BEGIN
+    INSERT INTO dbo.sgv_actors (actorId, actorName, actorGender) 
+    VALUES (9000, 'Cillian Murphy', 'M');
+END
+
+IF NOT EXISTS (SELECT 1 FROM dbo.sgv_movies WHERE movieId = 7000)
+BEGIN
+    INSERT INTO dbo.sgv_movies (movieId, movieName, movieDuration, movieBudget, movieReleaseDate, countryId, continentId, ageRatingId)
+    VALUES (7000, 'Oppenheimer', 180, 100000000, '2023-07-21', 1, 1, 1);
+END
+
+IF NOT EXISTS (SELECT 1 FROM dbo.sgv_directors_movies WHERE directorId = 8000 AND movieId = 7000)
+BEGIN
+    INSERT INTO dbo.sgv_directors_movies (directorId, movieId) VALUES (8000, 7000);
+END
+
+IF NOT EXISTS (SELECT 1 FROM dbo.sgv_actor_movie WHERE actorId = 9000 AND movieId = 7000)
+BEGIN
+    INSERT INTO dbo.sgv_actor_movie (actorId, movieId) VALUES (9000, 7000);
+END
+
+GO
